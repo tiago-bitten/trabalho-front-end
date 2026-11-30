@@ -1,3 +1,4 @@
+import Button from './Button';
 import '../styles/ProductTableRow.css';
 
 const ProductTableRow = ({ product, getCategoryName, onEdit, onDelete }) => {
@@ -9,12 +10,12 @@ const ProductTableRow = ({ product, getCategoryName, onEdit, onDelete }) => {
             <td>{getCategoryName(product.categoryId)}</td>
             <td>{product.stock}</td>
             <td>
-                <button className="edit-button" onClick={() => onEdit(product.id)}>
+                <Button variant="edit-button" onClick={() => onEdit(product.id)}>
                     Editar
-                </button>
-                <button className="delete-button" onClick={() => onDelete(product.id)}>
+                </Button>
+                <Button variant="delete-button" onClick={() => onDelete(product.id)}>
                     Excluir
-                </button>
+                </Button>
             </td>
         </tr>
     );

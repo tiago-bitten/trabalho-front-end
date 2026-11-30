@@ -7,9 +7,7 @@ const SalesFilters = ({ period, onPeriodChange, onAddSale }) => {
 
     return (
         <div className="filters">
-            <Button type="button" onClick={onAddSale}>
-                Nova venda
-            </Button>
+            <Button onClick={onAddSale}>Nova venda</Button>
             <div className="date-filters">
                 <label>
                     Data de Início:

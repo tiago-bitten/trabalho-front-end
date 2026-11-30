@@ -70,7 +70,7 @@ const ProductForm = ({ onClose, productId, categories }) => {
                         </option>
                     ))}
                 </select>
-                <Button type="submit">{isEditing ? 'Salvar' : 'Adicionar'}</Button>
+                <Button htmlType="submit">{isEditing ? 'Salvar' : 'Adicionar'}</Button>
             </form>
         </div>
     );

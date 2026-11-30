@@ -9,12 +9,8 @@ const ConfirmationModal = ({ show, onClose, onConfirm, message, subMessage }) =>
                 <h2>{message}</h2>
                 <p>{subMessage}</p>
                 <div className="modal-actions">
-                    <Button type="button" onClick={onConfirm}>
-                        Sim
-                    </Button>
-                    <Button type="button" onClick={onClose}>
-                        Não
-                    </Button>
+                    <Button onClick={onConfirm}>Sim</Button>
+                    <Button onClick={onClose}>Não</Button>
                 </div>
             </div>
         </Modal>

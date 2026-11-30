@@ -40,7 +40,7 @@ const CategoryForm = ({ onClose, categoryId }) => {
                     value={values.name}
                     onChange={handleChange}
                 />
-                <Button type="submit">Salvar</Button>
+                <Button htmlType="submit">Salvar</Button>
             </form>
         </div>
     );

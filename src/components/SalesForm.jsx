@@ -87,7 +87,7 @@ const SalesForm = ({ onClose }) => {
                     placeholder="Quantidade"
                     onChange={handleQuantityChange}
                 />
-                <Button type="submit">Registrar Venda</Button>
+                <Button htmlType="submit">Registrar Venda</Button>
             </form>
         </div>
     );
