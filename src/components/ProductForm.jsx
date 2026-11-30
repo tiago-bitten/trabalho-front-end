@@ -1,111 +1,68 @@
-import { useState, useEffect } from 'react';
 import Input from './Input';
 import Button from './Button';
+import { useEntityForm } from '../hooks/useEntityForm';
 import { createProduct, getProduct, updateProduct } from '../services/productService';
 import '../styles/ProductForm.css';
 
+const PRODUCT_API = { getById: getProduct, create: createProduct, update: updateProduct };
+
+const EMPTY_PRODUCT = { name: '', description: '', price: '', categoryId: '', stock: '' };
+
 const ProductForm = ({ onClose, productId, categories }) => {
-    const [name, setName] = useState('');
-    const [description, setDescription] = useState('');
-    const [price, setPrice] = useState('');
-    const [categoryId, setCategoryId] = useState('');
-    const [stock, setStock] = useState('');
-
-    useEffect(() => {
-        if (productId) {
-            const fetchProduct = async () => {
-                const data = await getProduct(productId);
-                setName(data.name);
-                setDescription(data.description);
-                setPrice(data.price);
-                setCategoryId(data.categoryId);
-                setStock(data.stock);
-            };
-
-            fetchProduct();
-        }
-    }, [productId]);
-
-    const handleNameChange = (e) => {
-        setName(e.target.value);
-    };
-
-    const handleDescriptionChange = (e) => {
-        setDescription(e.target.value);
-    };
-
-    const handlePriceChange = (e) => {
-        setPrice(e.target.value);
-    };
-
-    const handleCategoryChange = (e) => {
-        setCategoryId(e.target.value);
-    };
-
-    const handleStockChange = (e) => {
-        setStock(e.target.value);
-    };
+    const { values, handleChange, save, reset, isEditing } = useEntityForm(
+        PRODUCT_API,
+        productId,
+        EMPTY_PRODUCT,
+    );
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const product = { name, description, price, categoryId, stock };
-
         try {
-            if (productId) {
-                await updateProduct(productId, product);
-            } else {
-                await createProduct(product);
-            }
-            alert('Produto salvo com sucesso');
-            handleCancel();
+            await save();
         } catch {
             alert('Erro ao salvar produto');
+            return;
         }
-    };
 
-    const handleCancel = () => {
-        setName('');
-        setDescription('');
-        setPrice('');
-        setCategoryId('');
-        setStock('');
+        alert('Produto salvo com sucesso');
+        reset();
         onClose();
     };
 
     return (
         <div className="product-form-container">
-            <h1>{productId ? 'Editar Produto' : 'Adicionar Produto'}</h1>
+            <h1>{isEditing ? 'Editar Produto' : 'Adicionar Produto'}</h1>
             <form onSubmit={handleSubmit}>
                 <Input
                     type="text"
                     name="name"
                     placeholder="Nome do Produto"
-                    value={name}
-                    onChange={handleNameChange}
+                    value={values.name}
+                    onChange={handleChange}
                 />
                 <Input
                     type="text"
                     name="description"
                     placeholder="Descrição"
-                    value={description}
-                    onChange={handleDescriptionChange}
+                    value={values.description}
+                    onChange={handleChange}
                 />
                 <Input
                     type="number"
                     name="price"
                     placeholder="Preço"
-                    value={price}
-                    onChange={handlePriceChange}
+                    value={values.price}
+                    onChange={handleChange}
                 />
                 <Input
                     type="number"
                     name="stock"
                     placeholder="Estoque"
-                    value={stock}
-                    onChange={handleStockChange}
+                    value={values.stock}
+                    onChange={handleChange}
                 />
-                <select onChange={handleCategoryChange} value={categoryId}>
+                <select name="categoryId" onChange={handleChange} value={values.categoryId}>
                     <option value="">Escolha uma categoria</option>
                     {categories.map((category) => (
                         <option key={category.id} value={category.id}>
@@ -113,7 +70,7 @@ const ProductForm = ({ onClose, productId, categories }) => {
                         </option>
                     ))}
                 </select>
-                <Button type="submit">{productId ? 'Salvar' : 'Adicionar'}</Button>
+                <Button type="submit">{isEditing ? 'Salvar' : 'Adicionar'}</Button>
             </form>
         </div>
     );
