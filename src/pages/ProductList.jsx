@@ -5,6 +5,7 @@ import ProductForm from '../components/ProductForm';
 import ProductTable from '../components/ProductTable';
 import ConfirmationModal from '../components/ConfirmationModal';
 import { useCrudModal } from '../hooks/useCrudModal';
+import { useReload } from '../hooks/useReload';
 import { listCategories } from '../services/categoryService';
 import { deleteProduct, listProducts } from '../services/productService';
 import '../styles/ProductList.css';
@@ -14,6 +15,7 @@ const ProductList = () => {
     const [categories, setCategories] = useState([]);
     const formModal = useCrudModal();
     const deleteModal = useCrudModal();
+    const [version, reload] = useReload();
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -26,7 +28,12 @@ const ProductList = () => {
 
         fetchProducts();
         fetchCategories();
-    }, []);
+    }, [version]);
+
+    const closeForm = () => {
+        formModal.close();
+        reload();
+    };
 
     const handleDeleteConfirm = async () => {
         await deleteProduct(deleteModal.recordId);
@@ -45,9 +52,9 @@ const ProductList = () => {
                 onEdit={formModal.open}
                 onDelete={deleteModal.open}
             />
-            <Modal show={formModal.isOpen} onClose={formModal.close}>
+            <Modal show={formModal.isOpen} onClose={closeForm}>
                 <ProductForm
-                    onClose={formModal.close}
+                    onClose={closeForm}
                     productId={formModal.recordId}
                     categories={categories}
                 />

@@ -8,6 +8,7 @@ import { listCategories } from '../services/categoryService';
 import { listProducts } from '../services/productService';
 import { listSales } from '../services/saleService';
 import { listUsers } from '../services/userService';
+import { useReload } from '../hooks/useReload';
 import { currentMonthPeriod, isWithinPeriod } from '../domain/period';
 import { calculateSalesByCategory, calculateTotalSales } from '../domain/salesMetrics';
 import '../styles/SalesList.css';
@@ -19,10 +20,16 @@ const SalesList = () => {
     const [users, setUsers] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [period, setPeriod] = useState(currentMonthPeriod);
+    const [version, reload] = useReload();
 
     useEffect(() => {
         fetchData();
-    }, [period]);
+    }, [period, version]);
+
+    const closeSaleForm = () => {
+        setShowModal(false);
+        reload();
+    };
 
     const fetchData = async () => {
         await fetchProducts();
@@ -68,8 +75,8 @@ const SalesList = () => {
                 <h2>Total Vendido: R${totalSales.toFixed(2)}</h2>
             </div>
             <SalesCharts salesByCategory={salesByCategory} />
-            <Modal show={showModal} onClose={() => setShowModal(false)}>
-                <SalesForm onClose={() => setShowModal(false)} />
+            <Modal show={showModal} onClose={closeSaleForm}>
+                <SalesForm onClose={closeSaleForm} />
             </Modal>
         </div>
     );
