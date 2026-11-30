@@ -1,7 +1,13 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mockFetch } from '../test/mockFetch';
 import SalesList from './SalesList';
+
+vi.mock('/src/components/SalesCharts.jsx', () => ({
+    default: ({ salesByCategory }) => (
+        <div data-testid="charts">{JSON.stringify(salesByCategory)}</div>
+    ),
+}));
 
 const now = new Date();
 const thisMonth = new Date(now.getFullYear(), now.getMonth(), 15, 12).toISOString();
@@ -39,5 +45,16 @@ describe('SalesList', () => {
         expect(await screen.findByText('Martelo')).toBeInTheDocument();
         expect(screen.getAllByRole('row')).toHaveLength(3);
         expect(screen.getAllByText('Tiago')).toHaveLength(2);
+    });
+
+    it('preenche os gráficos por categoria já na primeira carga (B2)', async () => {
+        mockFetch(API);
+        render(<SalesList />);
+
+        await screen.findByText('Total Vendido: R$450.00');
+        expect(JSON.parse(screen.getByTestId('charts').textContent)).toEqual([
+            { category: 'Elétricas', totalQuantity: 2, totalValue: 400 },
+            { category: 'Manuais', totalQuantity: 1, totalValue: 50 },
+        ]);
     });
 });

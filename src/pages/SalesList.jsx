@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Modal from '../components/Modal';
 import SalesForm from '../components/SalesForm';
 import SalesTable from '../components/SalesTable';
@@ -8,6 +8,7 @@ import { listCategories } from '../services/categoryService';
 import { listProducts } from '../services/productService';
 import { listSales } from '../services/saleService';
 import { listUsers } from '../services/userService';
+import { calculateSalesByCategory, calculateTotalSales } from '../domain/salesMetrics';
 import '../styles/SalesList.css';
 
 const SalesList = () => {
@@ -24,8 +25,6 @@ const SalesList = () => {
             .toISOString()
             .substring(0, 10),
     );
-    const [totalSales, setTotalSales] = useState(0);
-    const [salesByCategory, setSalesByCategory] = useState([]);
 
     useEffect(() => {
         fetchData();
@@ -47,8 +46,6 @@ const SalesList = () => {
             return saleDate >= filterStartDate && saleDate <= filterEndDate;
         });
         setSales(filteredData);
-        calculateTotalSales(filteredData);
-        calculateSalesByCategory(filteredData);
     };
 
     const fetchProducts = async () => {
@@ -63,36 +60,11 @@ const SalesList = () => {
         setUsers(await listUsers());
     };
 
-    const calculateTotalSales = (salesData) => {
-        const total = salesData.reduce((sum, sale) => sum + (sale.price || 0), 0);
-        setTotalSales(total);
-    };
-
-    const calculateSalesByCategory = (salesData) => {
-        if (products.length === 0 || categories.length === 0) return;
-
-        const salesByCategory = categories.map((category) => {
-            const productsInCategory = products.filter(
-                (product) => product.categoryId === category.id,
-            );
-            const totalQuantity = salesData
-                .filter((sale) =>
-                    productsInCategory.some((product) => product.id === sale.productId),
-                )
-                .reduce((sum, sale) => sum + Number(sale.quantity), 0);
-            const totalValue = salesData
-                .filter((sale) =>
-                    productsInCategory.some((product) => product.id === sale.productId),
-                )
-                .reduce((sum, sale) => sum + (sale.price || 0), 0);
-            return {
-                category: category.name,
-                totalQuantity,
-                totalValue,
-            };
-        });
-        setSalesByCategory(salesByCategory);
-    };
+    const totalSales = useMemo(() => calculateTotalSales(sales), [sales]);
+    const salesByCategory = useMemo(
+        () => calculateSalesByCategory(sales, products, categories),
+        [sales, products, categories],
+    );
 
     return (
         <div className="sales-list-container">
