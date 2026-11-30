@@ -1,11 +1,10 @@
 import { useState, useEffect, useContext } from 'react';
 import Input from './Input';
 import Button from './Button';
-import { v4 as uuidv4 } from 'uuid';
 import { AuthContext } from '../contexts/AuthContext';
+import { listProducts, updateProduct } from '../services/productService';
+import { createSale } from '../services/saleService';
 import '../styles/SalesForm.css';
-
-const URL = 'http://localhost:5000';
 
 const SalesForm = ({ onClose }) => {
     const [products, setProducts] = useState([]);
@@ -15,9 +14,7 @@ const SalesForm = ({ onClose }) => {
 
     useEffect(() => {
         const fetchProducts = async () => {
-            const response = await fetch(`${URL}/products`);
-            const data = await response.json();
-            setProducts(data);
+            setProducts(await listProducts());
         };
 
         fetchProducts();
@@ -36,34 +33,21 @@ const SalesForm = ({ onClose }) => {
         const product = products.find((p) => p.id === productId);
 
         if (product && Number(product.stock) >= Number(quantity)) {
-            const response = await fetch(`${URL}/sales`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    id: uuidv4(),
+            try {
+                await createSale({
                     productId,
                     quantity,
                     price: product.price * quantity,
                     dateSale: new Date().toISOString(),
                     userId,
-                }),
-            });
-
-            if (response.ok) {
-                product.stock -= quantity;
-                await fetch(`${URL}/products/${productId}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(product),
                 });
+
+                product.stock -= quantity;
+                await updateProduct(productId, product);
 
                 alert('Venda registrada e estoque atualizado');
                 onClose();
-            } else {
+            } catch {
                 alert('Erro ao registrar a venda');
             }
         } else {

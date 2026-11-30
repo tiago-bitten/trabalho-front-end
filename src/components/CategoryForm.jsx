@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
 import Input from './Input';
 import Button from './Button';
-import { v4 as uuidv4 } from 'uuid';
+import { createCategory, getCategory, updateCategory } from '../services/categoryService';
 import '../styles/CategoryForm.css';
-
-const URL = 'http://localhost:5000';
 
 const CategoryForm = ({ onClose, categoryId }) => {
     const [name, setName] = useState('');
@@ -16,34 +14,22 @@ const CategoryForm = ({ onClose, categoryId }) => {
     }, [categoryId]);
 
     const fetchCategory = async () => {
-        const response = await fetch(`${URL}/categories/${categoryId}`);
-        const data = await response.json();
+        const data = await getCategory(categoryId);
         setName(data.name);
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const categoryData = {
-            id: categoryId || uuidv4(),
-            name,
-        };
-
-        const method = categoryId ? 'PUT' : 'POST';
-        const url = categoryId ? `${URL}/categories/${categoryId}` : `${URL}/categories`;
-
-        const response = await fetch(url, {
-            method,
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(categoryData),
-        });
-
-        if (response.ok) {
+        try {
+            if (categoryId) {
+                await updateCategory(categoryId, { name });
+            } else {
+                await createCategory({ name });
+            }
             alert('Categoria salva');
             onClose();
-        } else {
+        } catch {
             alert('Erro ao salvar categoria');
         }
     };

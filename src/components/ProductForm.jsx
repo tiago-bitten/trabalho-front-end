@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
 import Input from './Input';
 import Button from './Button';
-import { v4 as uuidv4 } from 'uuid';
+import { createProduct, getProduct, updateProduct } from '../services/productService';
 import '../styles/ProductForm.css';
-
-const URL = 'http://localhost:5000';
 
 const ProductForm = ({ onClose, productId, categories }) => {
     const [name, setName] = useState('');
@@ -16,8 +14,7 @@ const ProductForm = ({ onClose, productId, categories }) => {
     useEffect(() => {
         if (productId) {
             const fetchProduct = async () => {
-                const response = await fetch(`${URL}/products/${productId}`);
-                const data = await response.json();
+                const data = await getProduct(productId);
                 setName(data.name);
                 setDescription(data.description);
                 setPrice(data.price);
@@ -52,28 +49,17 @@ const ProductForm = ({ onClose, productId, categories }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const method = productId ? 'PUT' : 'POST';
-        const url = productId ? `${URL}/products/${productId}` : `${URL}/products`;
+        const product = { name, description, price, categoryId, stock };
 
-        const response = await fetch(url, {
-            method,
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                id: productId || uuidv4(),
-                name,
-                description,
-                price,
-                categoryId,
-                stock,
-            }),
-        });
-
-        if (response.ok) {
+        try {
+            if (productId) {
+                await updateProduct(productId, product);
+            } else {
+                await createProduct(product);
+            }
             alert('Produto salvo com sucesso');
             handleCancel();
-        } else {
+        } catch {
             alert('Erro ao salvar produto');
         }
     };

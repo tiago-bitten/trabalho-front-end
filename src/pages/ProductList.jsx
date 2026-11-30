@@ -4,9 +4,9 @@ import Modal from '../components/Modal';
 import ProductForm from '../components/ProductForm';
 import ProductTable from '../components/ProductTable';
 import ConfirmationModal from '../components/ConfirmationModal';
+import { listCategories } from '../services/categoryService';
+import { deleteProduct, listProducts } from '../services/productService';
 import '../styles/ProductList.css';
-
-const URL = 'http://localhost:5000';
 
 const ProductList = () => {
     const [products, setProducts] = useState([]);
@@ -18,15 +18,11 @@ const ProductList = () => {
 
     useEffect(() => {
         const fetchProducts = async () => {
-            const response = await fetch(`${URL}/products`);
-            const data = await response.json();
-            setProducts(data);
+            setProducts(await listProducts());
         };
 
         const fetchCategories = async () => {
-            const response = await fetch(`${URL}/categories`);
-            const data = await response.json();
-            setCategories(data);
+            setCategories(await listCategories());
         };
 
         fetchProducts();
@@ -44,9 +40,7 @@ const ProductList = () => {
     };
 
     const handleDeleteConfirm = async () => {
-        await fetch(`${URL}/products/${deleteProductId}`, {
-            method: 'DELETE',
-        });
+        await deleteProduct(deleteProductId);
 
         setProducts(products.filter((product) => product.id !== deleteProductId));
         setShowDeleteModal(false);
