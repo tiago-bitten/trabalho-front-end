@@ -59,6 +59,18 @@ describe('SalesForm', () => {
         expect(callsTo(fetchMock, 'POST /sales')).toHaveLength(0);
     });
 
+    it('sem produto escolhido, avisa e não grava a venda (B3)', async () => {
+        const fetchMock = mockFetch({ 'GET /products': [DRILL] });
+        const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+        await renderForm();
+
+        await userEvent.type(screen.getByPlaceholderText('Quantidade'), '1');
+        await userEvent.click(screen.getByRole('button', { name: 'Registrar Venda' }));
+
+        expect(alertSpy).toHaveBeenCalledWith('Escolha um produto antes de registrar a venda');
+        expect(callsTo(fetchMock, 'POST /sales')).toHaveLength(0);
+    });
+
     it('quando a API recusa a venda, avisa e não baixa o estoque', async () => {
         const fetchMock = mockFetch({ 'GET /products': [DRILL], 'POST /sales': { ok: false } });
         const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
