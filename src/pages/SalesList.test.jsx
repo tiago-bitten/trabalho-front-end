@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { mockFetch } from '../test/mockFetch';
 import SalesList from './SalesList';
@@ -46,6 +46,17 @@ describe('SalesList', () => {
         expect(await screen.findByText('Martelo')).toBeInTheDocument();
         expect(screen.getAllByRole('row')).toHaveLength(3);
         expect(screen.getAllByText('Tiago')).toHaveLength(2);
+    });
+
+    it('recalcula o total quando o período muda', async () => {
+        mockFetch(API);
+        render(<SalesList />);
+        await screen.findByText('Total Vendido: R$450.00');
+
+        const startInput = screen.getByLabelText(/Data de Início/);
+        fireEvent.change(startInput, { target: { value: `${now.getFullYear() - 1}-01-01` } });
+
+        expect(await screen.findByText('Total Vendido: R$650.00')).toBeInTheDocument();
     });
 
     it('mostra os gráficos por categoria já no primeiro carregamento (B2)', async () => {

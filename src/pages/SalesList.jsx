@@ -18,8 +18,7 @@ const SalesList = () => {
     const [categories, setCategories] = useState([]);
     const [users, setUsers] = useState([]);
     const [showModal, setShowModal] = useState(false);
-    const [startDate, setStartDate] = useState(() => currentMonthRange().startDate);
-    const [endDate, setEndDate] = useState(() => currentMonthRange().endDate);
+    const [period, setPeriod] = useState(currentMonthRange);
 
     useEffect(() => {
         const loadData = async () => {
@@ -38,10 +37,7 @@ const SalesList = () => {
         loadData();
     }, []);
 
-    const sales = useMemo(
-        () => filterSalesByPeriod(allSales, { startDate, endDate }),
-        [allSales, startDate, endDate],
-    );
+    const sales = useMemo(() => filterSalesByPeriod(allSales, period), [allSales, period]);
     const total = useMemo(() => totalSold(sales), [sales]);
     const categoryMetrics = useMemo(
         () => salesByCategory(sales, products, categories),
@@ -52,10 +48,8 @@ const SalesList = () => {
         <div className="sales-list-container">
             <h1>Vendas</h1>
             <SalesFilters
-                startDate={startDate}
-                endDate={endDate}
-                setStartDate={setStartDate}
-                setEndDate={setEndDate}
+                period={period}
+                onPeriodChange={setPeriod}
                 onAddSale={() => setShowModal(true)}
             />
             <SalesTable sales={sales} products={products} users={users} />

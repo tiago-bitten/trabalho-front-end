@@ -1,7 +1,9 @@
 import Button from './Button';
 import '../styles/SalesFilters.css';
 
-const SalesFilters = ({ startDate, endDate, setStartDate, setEndDate, onAddSale }) => {
+const SalesFilters = ({ period, onPeriodChange, onAddSale }) => {
+    const handleDateChange = (e) => onPeriodChange({ ...period, [e.target.name]: e.target.value });
+
     return (
         <div className="filters">
             <Button type="button" onClick={onAddSale}>
@@ -12,16 +14,18 @@ const SalesFilters = ({ startDate, endDate, setStartDate, setEndDate, onAddSale 
                     Data de Início:
                     <input
                         type="date"
-                        value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
+                        name="startDate"
+                        value={period.startDate}
+                        onChange={handleDateChange}
                     />
                 </label>
                 <label>
                     Data de Fim:
                     <input
                         type="date"
-                        value={endDate}
-                        onChange={(e) => setEndDate(e.target.value)}
+                        name="endDate"
+                        value={period.endDate}
+                        onChange={handleDateChange}
                     />
                 </label>
             </div>
