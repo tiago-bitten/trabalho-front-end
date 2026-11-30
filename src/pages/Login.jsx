@@ -38,7 +38,12 @@ const Login = () => {
             <h1>Login</h1>
             <form onSubmit={handleSubmit}>
                 <Input type="email" name="email" placeholder="Email" onChange={handleFieldChange} />
-                <Input type="password" name="password" placeholder="Senha" onChange={handleFieldChange} />
+                <Input
+                    type="password"
+                    name="password"
+                    placeholder="Senha"
+                    onChange={handleFieldChange}
+                />
                 <Button type="submit">Entrar</Button>
             </form>
         </div>

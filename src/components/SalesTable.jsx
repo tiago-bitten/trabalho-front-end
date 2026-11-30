@@ -1,15 +1,15 @@
 import React from 'react';
 import SalesTableRow from './SalesTableRow';
-import "../styles/SalesTable.css";
+import '../styles/SalesTable.css';
 
 const SalesTable = ({ sales, products, users }) => {
     const getProductName = (productId) => {
-        const product = products.find(p => p.id === productId);
+        const product = products.find((p) => p.id === productId);
         return product ? product.name : 'Produto removido';
     };
 
     const getUserName = (userId) => {
-        const user = users.find(u => u.id === userId);
+        const user = users.find((u) => u.id === userId);
         return user ? user.name : 'Usuário removido';
     };
 
@@ -27,12 +27,12 @@ const SalesTable = ({ sales, products, users }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {sales.map(sale => (
-                        <SalesTableRow 
-                            key={sale.id} 
-                            sale={sale} 
-                            getProductName={getProductName} 
-                            getUserName={getUserName} 
+                    {sales.map((sale) => (
+                        <SalesTableRow
+                            key={sale.id}
+                            sale={sale}
+                            getProductName={getProductName}
+                            getUserName={getUserName}
                         />
                     ))}
                 </tbody>

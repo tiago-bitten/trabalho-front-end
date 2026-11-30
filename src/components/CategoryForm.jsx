@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import Input from "./Input";
-import Button from "./Button";
+import Input from './Input';
+import Button from './Button';
 import { v4 as uuidv4 } from 'uuid';
-import "../styles/CategoryForm.css";
+import '../styles/CategoryForm.css';
 
 const URL = 'http://localhost:5000';
 
@@ -26,7 +26,7 @@ const CategoryForm = ({ onClose, categoryId }) => {
 
         const categoryData = {
             id: categoryId || uuidv4(),
-            name
+            name,
         };
 
         const method = categoryId ? 'PUT' : 'POST';
@@ -35,9 +35,9 @@ const CategoryForm = ({ onClose, categoryId }) => {
         const response = await fetch(url, {
             method,
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify(categoryData)
+            body: JSON.stringify(categoryData),
         });
 
         if (response.ok) {
@@ -57,7 +57,7 @@ const CategoryForm = ({ onClose, categoryId }) => {
                     name="name"
                     placeholder="Nome da Categoria"
                     value={name}
-                    onChange={e => setName(e.target.value)}
+                    onChange={(e) => setName(e.target.value)}
                 />
                 <Button type="submit">Salvar</Button>
             </form>
