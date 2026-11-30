@@ -4,7 +4,13 @@ import Button from './Button';
 import { AuthContext } from '../contexts/AuthContext';
 import { listProducts, updateProduct } from '../services/productService';
 import { createSale } from '../services/saleService';
+import { decreaseStock, hasEnoughStock, saleTotal } from '../domain/stock';
 import '../styles/SalesForm.css';
+
+const NO_PRODUCT_MESSAGE = 'Escolha um produto antes de registrar a venda';
+
+const outOfStockMessage = (product, quantity) =>
+    `Quantidade indisponível em estoque. Estoque atual: ${product.stock}, quantidade solicitada: ${quantity}`;
 
 const SalesForm = ({ onClose }) => {
     const [products, setProducts] = useState([]);
@@ -28,33 +34,39 @@ const SalesForm = ({ onClose }) => {
         setQuantity(e.target.value);
     };
 
+    const registerSale = async (product) => {
+        try {
+            await createSale({
+                productId,
+                quantity,
+                price: saleTotal(product, quantity),
+                dateSale: new Date().toISOString(),
+                userId,
+            });
+            await updateProduct(productId, decreaseStock(product, quantity));
+
+            alert('Venda registrada e estoque atualizado');
+            onClose();
+        } catch {
+            alert('Erro ao registrar a venda');
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const product = products.find((p) => p.id === productId);
 
-        if (product && Number(product.stock) >= Number(quantity)) {
-            try {
-                await createSale({
-                    productId,
-                    quantity,
-                    price: product.price * quantity,
-                    dateSale: new Date().toISOString(),
-                    userId,
-                });
-
-                product.stock -= quantity;
-                await updateProduct(productId, product);
-
-                alert('Venda registrada e estoque atualizado');
-                onClose();
-            } catch {
-                alert('Erro ao registrar a venda');
-            }
-        } else {
-            alert(
-                `Quantidade indisponível em estoque. Estoque atual: ${product.stock}, quantidade solicitada: ${quantity}`,
-            );
+        if (!product) {
+            alert(NO_PRODUCT_MESSAGE);
+            return;
         }
+
+        if (!hasEnoughStock(product, quantity)) {
+            alert(outOfStockMessage(product, quantity));
+            return;
+        }
+
+        await registerSale(product);
     };
 
     return (
