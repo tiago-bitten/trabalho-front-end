@@ -3,7 +3,7 @@ import Input from './Input';
 import Button from './Button';
 import { v4 as uuidv4 } from 'uuid';
 import { AuthContext } from '../contexts/AuthContext';
-import "../styles/SalesForm.css";
+import '../styles/SalesForm.css';
 
 const URL = 'http://localhost:5000';
 
@@ -33,13 +33,13 @@ const SalesForm = ({ onClose }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const product = products.find(p => p.id === productId);
+        const product = products.find((p) => p.id === productId);
 
         if (product && Number(product.stock) >= Number(quantity)) {
             const response = await fetch(`${URL}/sales`, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
                     id: uuidv4(),
@@ -47,8 +47,8 @@ const SalesForm = ({ onClose }) => {
                     quantity,
                     price: product.price * quantity,
                     dateSale: new Date().toISOString(),
-                    userId
-                })
+                    userId,
+                }),
             });
 
             if (response.ok) {
@@ -56,9 +56,9 @@ const SalesForm = ({ onClose }) => {
                 await fetch(`${URL}/products/${productId}`, {
                     method: 'PUT',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(product)
+                    body: JSON.stringify(product),
                 });
 
                 alert('Venda registrada e estoque atualizado');
@@ -67,7 +67,9 @@ const SalesForm = ({ onClose }) => {
                 alert('Erro ao registrar a venda');
             }
         } else {
-            alert(`Quantidade indisponível em estoque. Estoque atual: ${product.stock}, quantidade solicitada: ${quantity}`);
+            alert(
+                `Quantidade indisponível em estoque. Estoque atual: ${product.stock}, quantidade solicitada: ${quantity}`,
+            );
         }
     };
 
@@ -77,7 +79,7 @@ const SalesForm = ({ onClose }) => {
             <form onSubmit={handleSubmit}>
                 <select onChange={handleProductChange} value={productId}>
                     <option value="">Escolha um produto</option>
-                    {products.map(product => (
+                    {products.map((product) => (
                         <option key={product.id} value={product.id}>
                             {product.name} - Estoque: {product.stock}
                         </option>

@@ -34,11 +34,31 @@ const Register = () => {
             <div className="register-container">
                 <h1>Se cadastre</h1>
                 <form onSubmit={handleSubmit}>
-                    <Input type="text" name="name" placeholder="Nome" onChange={handleFieldChange} />
+                    <Input
+                        type="text"
+                        name="name"
+                        placeholder="Nome"
+                        onChange={handleFieldChange}
+                    />
                     <Input type="text" name="cpf" placeholder="CPF" onChange={handleFieldChange} />
-                    <Input type="date" name="birthday" placeholder="Data de Nascimento" onChange={handleFieldChange} />
-                    <Input type="email" name="email" placeholder="Email" onChange={handleFieldChange} />
-                    <Input type="password" name="password" placeholder="Senha" onChange={handleFieldChange} />
+                    <Input
+                        type="date"
+                        name="birthday"
+                        placeholder="Data de Nascimento"
+                        onChange={handleFieldChange}
+                    />
+                    <Input
+                        type="email"
+                        name="email"
+                        placeholder="Email"
+                        onChange={handleFieldChange}
+                    />
+                    <Input
+                        type="password"
+                        name="password"
+                        placeholder="Senha"
+                        onChange={handleFieldChange}
+                    />
                     <Button type="submit">Cadastrar</Button>
                 </form>
             </div>

@@ -27,15 +27,27 @@ const Header = () => {
                     <ul>
                         {!isAuthenticated ? (
                             <>
-                                <li><Link to="/login">Entrar</Link></li>
-                                <li><Link to="/register">Criar conta</Link></li>
+                                <li>
+                                    <Link to="/login">Entrar</Link>
+                                </li>
+                                <li>
+                                    <Link to="/register">Criar conta</Link>
+                                </li>
                             </>
                         ) : (
                             <>
-                                <li><Link to="/products">Produtos</Link></li>
-                                <li><Link to="/categories">Categorias</Link></li>
-                                <li><Link to="/sales">Vendas</Link></li>
-                                <li><button onClick={handleLogout}>Sair</button></li>
+                                <li>
+                                    <Link to="/products">Produtos</Link>
+                                </li>
+                                <li>
+                                    <Link to="/categories">Categorias</Link>
+                                </li>
+                                <li>
+                                    <Link to="/sales">Vendas</Link>
+                                </li>
+                                <li>
+                                    <button onClick={handleLogout}>Sair</button>
+                                </li>
                             </>
                         )}
                     </ul>

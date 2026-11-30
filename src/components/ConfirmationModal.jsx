@@ -1,7 +1,7 @@
 import React from 'react';
 import Button from './Button';
 import Modal from './Modal';
-import "../styles/ConfirmationModal.css";
+import '../styles/ConfirmationModal.css';
 
 const ConfirmationModal = ({ show, onClose, onConfirm, message, subMessage }) => {
     return (
@@ -10,8 +10,12 @@ const ConfirmationModal = ({ show, onClose, onConfirm, message, subMessage }) =>
                 <h2>{message}</h2>
                 <p>{subMessage}</p>
                 <div className="modal-actions">
-                    <Button type="button" onClick={onConfirm}>Sim</Button>
-                    <Button type="button" onClick={onClose}>Não</Button>
+                    <Button type="button" onClick={onConfirm}>
+                        Sim
+                    </Button>
+                    <Button type="button" onClick={onClose}>
+                        Não
+                    </Button>
                 </div>
             </div>
         </Modal>

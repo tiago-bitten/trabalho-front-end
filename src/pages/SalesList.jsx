@@ -4,7 +4,7 @@ import SalesForm from '../components/SalesForm';
 import SalesTable from '../components/SalesTable';
 import SalesFilters from '../components/SalesFilters';
 import SalesCharts from '../components/SalesCharts';
-import "../styles/SalesList.css";
+import '../styles/SalesList.css';
 
 const URL = 'http://localhost:5000';
 
@@ -14,8 +14,14 @@ const SalesList = () => {
     const [categories, setCategories] = useState([]);
     const [users, setUsers] = useState([]);
     const [showModal, setShowModal] = useState(false);
-    const [startDate, setStartDate] = useState(new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().substring(0, 10));
-    const [endDate, setEndDate] = useState(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).toISOString().substring(0, 10));
+    const [startDate, setStartDate] = useState(
+        new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().substring(0, 10),
+    );
+    const [endDate, setEndDate] = useState(
+        new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0)
+            .toISOString()
+            .substring(0, 10),
+    );
     const [totalSales, setTotalSales] = useState(0);
     const [salesByCategory, setSalesByCategory] = useState([]);
 
@@ -33,7 +39,7 @@ const SalesList = () => {
     const fetchSales = async () => {
         const response = await fetch(`${URL}/sales`);
         const data = await response.json();
-        const filteredData = data.filter(sale => {
+        const filteredData = data.filter((sale) => {
             const saleDate = new Date(sale.dateSale);
             const filterStartDate = new Date(new Date(startDate).setHours(0, 0, 0, 0));
             const filterEndDate = new Date(new Date(endDate).setHours(23, 59, 59, 999));
@@ -70,16 +76,24 @@ const SalesList = () => {
     const calculateSalesByCategory = (salesData) => {
         if (products.length === 0 || categories.length === 0) return;
 
-        const salesByCategory = categories.map(category => {
-            const productsInCategory = products.filter(product => product.categoryId === category.id);
-            const totalQuantity = salesData.filter(sale => productsInCategory.some(product => product.id === sale.productId))
+        const salesByCategory = categories.map((category) => {
+            const productsInCategory = products.filter(
+                (product) => product.categoryId === category.id,
+            );
+            const totalQuantity = salesData
+                .filter((sale) =>
+                    productsInCategory.some((product) => product.id === sale.productId),
+                )
                 .reduce((sum, sale) => sum + Number(sale.quantity), 0);
-            const totalValue = salesData.filter(sale => productsInCategory.some(product => product.id === sale.productId))
+            const totalValue = salesData
+                .filter((sale) =>
+                    productsInCategory.some((product) => product.id === sale.productId),
+                )
                 .reduce((sum, sale) => sum + (sale.price || 0), 0);
             return {
                 category: category.name,
                 totalQuantity,
-                totalValue
+                totalValue,
             };
         });
         setSalesByCategory(salesByCategory);
@@ -88,11 +102,11 @@ const SalesList = () => {
     return (
         <div className="sales-list-container">
             <h1>Vendas</h1>
-            <SalesFilters 
-                startDate={startDate} 
-                endDate={endDate} 
-                setStartDate={setStartDate} 
-                setEndDate={setEndDate} 
+            <SalesFilters
+                startDate={startDate}
+                endDate={endDate}
+                setStartDate={setStartDate}
+                setEndDate={setEndDate}
                 onAddSale={() => setShowModal(true)}
             />
             <SalesTable sales={sales} products={products} users={users} />

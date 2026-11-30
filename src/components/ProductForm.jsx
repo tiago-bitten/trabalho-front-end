@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Input from './Input';
 import Button from './Button';
 import { v4 as uuidv4 } from 'uuid';
-import "../styles/ProductForm.css";
+import '../styles/ProductForm.css';
 
 const URL = 'http://localhost:5000';
 
@@ -58,7 +58,7 @@ const ProductForm = ({ onClose, productId, categories }) => {
         const response = await fetch(url, {
             method,
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
             body: JSON.stringify({
                 id: productId || uuidv4(),
@@ -66,8 +66,8 @@ const ProductForm = ({ onClose, productId, categories }) => {
                 description,
                 price,
                 categoryId,
-                stock
-            })
+                stock,
+            }),
         });
 
         if (response.ok) {
@@ -85,7 +85,7 @@ const ProductForm = ({ onClose, productId, categories }) => {
         setCategoryId('');
         setStock('');
         onClose();
-    }
+    };
 
     return (
         <div className="product-form-container">
@@ -121,8 +121,10 @@ const ProductForm = ({ onClose, productId, categories }) => {
                 />
                 <select onChange={handleCategoryChange} value={categoryId}>
                     <option value="">Escolha uma categoria</option>
-                    {categories.map(category => (
-                        <option key={category.id} value={category.id}>{category.name}</option>
+                    {categories.map((category) => (
+                        <option key={category.id} value={category.id}>
+                            {category.name}
+                        </option>
                     ))}
                 </select>
                 <Button type="submit">{productId ? 'Salvar' : 'Adicionar'}</Button>

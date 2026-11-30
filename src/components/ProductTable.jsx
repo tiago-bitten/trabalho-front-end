@@ -3,7 +3,7 @@ import ProductTableRow from './ProductTableRow';
 
 const ProductTable = ({ products, categories, onEdit, onDelete }) => {
     const getCategoryName = (categoryId) => {
-        const category = categories.find(cat => cat.id === categoryId);
+        const category = categories.find((cat) => cat.id === categoryId);
         return category ? category.name : 'Sem categoria';
     };
 
@@ -21,13 +21,13 @@ const ProductTable = ({ products, categories, onEdit, onDelete }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {products.map(product => (
-                        <ProductTableRow 
-                            key={product.id} 
-                            product={product} 
-                            getCategoryName={getCategoryName} 
-                            onEdit={onEdit} 
-                            onDelete={onDelete} 
+                    {products.map((product) => (
+                        <ProductTableRow
+                            key={product.id}
+                            product={product}
+                            getCategoryName={getCategoryName}
+                            onEdit={onEdit}
+                            onDelete={onDelete}
                         />
                     ))}
                 </tbody>
