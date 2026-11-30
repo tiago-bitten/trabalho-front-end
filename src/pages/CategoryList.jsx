@@ -32,7 +32,6 @@ const CategoryList = () => {
         <div className="category-list-container">
             <h1>Categorias</h1>
             <Button
-                type="button"
                 onClick={() => {
                     setEditCategoryId(null);
                     setShowModal(true);
@@ -47,12 +46,8 @@ const CategoryList = () => {
                             <h2>{category.name}</h2>
                         </div>
                         <div className="category-actions">
-                            <Button type="button" onClick={() => handleEdit(category.id)}>
-                                Editar
-                            </Button>
-                            <Button type="button" onClick={() => handleDelete(category.id)}>
-                                Excluir
-                            </Button>
+                            <Button onClick={() => handleEdit(category.id)}>Editar</Button>
+                            <Button onClick={() => handleDelete(category.id)}>Excluir</Button>
                         </div>
                     </div>
                 ))}

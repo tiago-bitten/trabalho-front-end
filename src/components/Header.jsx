@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../contexts/AuthContext';
+import Button from './Button';
 import '../styles/Header.css';
 
 const Header = () => {
@@ -46,7 +47,7 @@ const Header = () => {
                                     <Link to="/sales">Vendas</Link>
                                 </li>
                                 <li>
-                                    <button onClick={handleLogout}>Sair</button>
+                                    <Button onClick={handleLogout}>Sair</Button>
                                 </li>
                             </>
                         )}

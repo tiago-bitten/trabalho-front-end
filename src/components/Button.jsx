@@ -1,8 +1,12 @@
 import '../styles/Button.css';
 
-const Button = ({ children, onClick, type }) => {
+/**
+ * Botão padrão da aplicação.
+ * `variant` define a classe visual; `htmlType` define o type do HTML (padrão "button").
+ */
+const Button = ({ children, onClick, variant, htmlType = 'button' }) => {
     return (
-        <button className={type} onClick={onClick}>
+        <button type={htmlType} className={variant} onClick={onClick}>
             {children}
         </button>
     );
