@@ -33,4 +33,19 @@ describe('ProductList', () => {
         expect(callsTo(fetchMock, 'DELETE /products/p1')).toHaveLength(1);
         expect(screen.queryByText('Furadeira')).not.toBeInTheDocument();
     });
+
+    it('"Novo produto" abre vazio mesmo depois de editar outro (B4)', async () => {
+        mockFetch({ ...API, 'GET /products/p1': API['GET /products'][0] });
+        render(<ProductList />);
+        await screen.findByText('Furadeira');
+
+        await userEvent.click(screen.getAllByRole('button', { name: 'Editar' })[0]);
+        expect(await screen.findByDisplayValue('Furadeira')).toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: 'X' }));
+
+        await userEvent.click(screen.getByRole('button', { name: 'Novo produto' }));
+
+        expect(screen.getByText('Adicionar Produto')).toBeInTheDocument();
+        expect(screen.getByPlaceholderText('Nome do Produto')).toHaveValue('');
+    });
 });
