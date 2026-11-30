@@ -8,5 +8,5 @@ export const useFormFields = (initialFields) => {
         setFields((currentFields) => ({ ...currentFields, [name]: value }));
     };
 
-    return [fields, handleFieldChange];
+    return [fields, handleFieldChange, setFields];
 };
