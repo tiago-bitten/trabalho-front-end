@@ -59,6 +59,30 @@ describe('SalesForm', () => {
         expect(callsTo(fetchMock, 'POST /sales')).toHaveLength(0);
     });
 
+    it('sem produto escolhido, avisa em vez de quebrar (B3)', async () => {
+        const fetchMock = mockFetch({ 'GET /products': [DRILL] });
+        const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+        await renderForm();
+
+        await userEvent.type(screen.getByPlaceholderText('Quantidade'), '1');
+        await userEvent.click(screen.getByRole('button', { name: 'Registrar Venda' }));
+
+        expect(alertSpy).toHaveBeenCalledWith('Escolha um produto para registrar a venda');
+        expect(callsTo(fetchMock, 'POST /sales')).toHaveLength(0);
+    });
+
+    it('não altera o produto da lista ao baixar o estoque', async () => {
+        const fetchMock = mockFetch({ 'GET /products': [DRILL] });
+        vi.spyOn(window, 'alert').mockImplementation(() => {});
+        await renderForm();
+
+        await sell('2');
+
+        const [stockUpdate] = callsTo(fetchMock, 'PUT /products/p1');
+        expect(stockUpdate.body.stock).toBe(18);
+        expect(screen.getByText('Furadeira - Estoque: 20')).toBeInTheDocument();
+    });
+
     it('quando a API recusa a venda, avisa e não baixa o estoque', async () => {
         const fetchMock = mockFetch({ 'GET /products': [DRILL], 'POST /sales': { ok: false } });
         const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
