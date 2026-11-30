@@ -18,3 +18,9 @@ export const calculateSalesByCategory = (sales, products, categories) =>
             totalValue: calculateTotalSales(categorySales),
         };
     });
+
+/** `price` guarda o total da venda; o valor unitário é derivado dele. */
+export const calculateUnitPrice = (sale) => {
+    const quantity = Number(sale.quantity);
+    return quantity > 0 ? saleValue(sale) / quantity : 0;
+};
