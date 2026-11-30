@@ -49,9 +49,7 @@ const ProductList = () => {
     return (
         <div className="product-list-container">
             <h1>Produtos</h1>
-            <Button type="button" onClick={() => setShowModal(true)}>
-                Novo produto
-            </Button>
+            <Button onClick={() => setShowModal(true)}>Novo produto</Button>
             <ProductTable
                 products={products}
                 categories={categories}

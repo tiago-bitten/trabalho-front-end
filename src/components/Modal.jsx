@@ -1,3 +1,4 @@
+import Button from './Button';
 import '../styles/Modal.css';
 
 const Modal = ({ show, onClose, children }) => {
@@ -8,9 +9,9 @@ const Modal = ({ show, onClose, children }) => {
     return (
         <div className="modal">
             <div className="modal-content">
-                <button className="modal-close" onClick={onClose}>
+                <Button variant="modal-close" onClick={onClose}>
                     X
-                </button>
+                </Button>
                 {children}
             </div>
         </div>

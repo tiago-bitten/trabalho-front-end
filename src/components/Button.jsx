@@ -1,8 +1,12 @@
 import '../styles/Button.css';
 
-const Button = ({ children, onClick, type }) => {
+/**
+ * `variant` define a classe CSS do botão; `htmlType` define o atributo type (padrão `button`,
+ * para não enviar formulários sem querer).
+ */
+const Button = ({ children, onClick, variant, htmlType = 'button' }) => {
     return (
-        <button className={type} onClick={onClick}>
+        <button type={htmlType} className={variant} onClick={onClick}>
             {children}
         </button>
     );

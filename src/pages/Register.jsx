@@ -58,7 +58,7 @@ const Register = () => {
                         placeholder="Senha"
                         onChange={handleFieldChange}
                     />
-                    <Button type="submit">Cadastrar</Button>
+                    <Button htmlType="submit">Cadastrar</Button>
                 </form>
             </div>
         </div>

@@ -44,7 +44,7 @@ const Login = () => {
                     placeholder="Senha"
                     onChange={handleFieldChange}
                 />
-                <Button type="submit">Entrar</Button>
+                <Button htmlType="submit">Entrar</Button>
             </form>
         </div>
     );
