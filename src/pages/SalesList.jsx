@@ -4,9 +4,11 @@ import SalesForm from '../components/SalesForm';
 import SalesTable from '../components/SalesTable';
 import SalesFilters from '../components/SalesFilters';
 import SalesCharts from '../components/SalesCharts';
+import { listCategories } from '../services/categoryService';
+import { listProducts } from '../services/productService';
+import { listSales } from '../services/saleService';
+import { listUsers } from '../services/userService';
 import '../styles/SalesList.css';
-
-const URL = 'http://localhost:5000';
 
 const SalesList = () => {
     const [sales, setSales] = useState([]);
@@ -37,8 +39,7 @@ const SalesList = () => {
     };
 
     const fetchSales = async () => {
-        const response = await fetch(`${URL}/sales`);
-        const data = await response.json();
+        const data = await listSales();
         const filteredData = data.filter((sale) => {
             const saleDate = new Date(sale.dateSale);
             const filterStartDate = new Date(new Date(startDate).setHours(0, 0, 0, 0));
@@ -51,21 +52,15 @@ const SalesList = () => {
     };
 
     const fetchProducts = async () => {
-        const response = await fetch(`${URL}/products`);
-        const data = await response.json();
-        setProducts(data);
+        setProducts(await listProducts());
     };
 
     const fetchCategories = async () => {
-        const response = await fetch(`${URL}/categories`);
-        const data = await response.json();
-        setCategories(data);
+        setCategories(await listCategories());
     };
 
     const fetchUsers = async () => {
-        const response = await fetch(`${URL}/users`);
-        const data = await response.json();
-        setUsers(data);
+        setUsers(await listUsers());
     };
 
     const calculateTotalSales = (salesData) => {
