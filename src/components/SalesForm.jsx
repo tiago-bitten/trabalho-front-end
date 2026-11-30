@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import Input from './Input';
 import Button from './Button';
 import { v4 as uuidv4 } from 'uuid';
@@ -11,7 +11,7 @@ const SalesForm = ({ onClose }) => {
     const [products, setProducts] = useState([]);
     const [productId, setProductId] = useState('');
     const [quantity, setQuantity] = useState('');
-    const { isAuthenticated, userId } = useContext(AuthContext);
+    const { userId } = useContext(AuthContext);
 
     useEffect(() => {
         const fetchProducts = async () => {

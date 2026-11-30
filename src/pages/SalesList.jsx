@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Modal from '../components/Modal';
 import SalesForm from '../components/SalesForm';
 import SalesTable from '../components/SalesTable';

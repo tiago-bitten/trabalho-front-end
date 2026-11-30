@@ -1,4 +1,3 @@
-import React from 'react';
 import '../styles/ProductTableRow.css';
 
 const ProductTableRow = ({ product, getCategoryName, onEdit, onDelete }) => {

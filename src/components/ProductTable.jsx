@@ -1,4 +1,3 @@
-import React from 'react';
 import ProductTableRow from './ProductTableRow';
 
 const ProductTable = ({ products, categories, onEdit, onDelete }) => {

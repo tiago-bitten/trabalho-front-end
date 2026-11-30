@@ -1,4 +1,3 @@
-import React from 'react';
 import SalesTableRow from './SalesTableRow';
 import '../styles/SalesTable.css';
 
