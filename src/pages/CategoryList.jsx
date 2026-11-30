@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
 import CategoryForm from '../components/CategoryForm';
+import { deleteCategory, listCategories } from '../services/categoryService';
 import '../styles/CategoryList.css';
-
-const URL = 'http://localhost:5000';
 
 const CategoryList = () => {
     const [categories, setCategories] = useState([]);
@@ -13,9 +12,7 @@ const CategoryList = () => {
 
     useEffect(() => {
         const fetchCategories = async () => {
-            const response = await fetch(`${URL}/categories`);
-            const data = await response.json();
-            setCategories(data);
+            setCategories(await listCategories());
         };
 
         fetchCategories();
@@ -27,9 +24,7 @@ const CategoryList = () => {
     };
 
     const handleDelete = async (id) => {
-        await fetch(`${URL}/categories/${id}`, {
-            method: 'DELETE',
-        });
+        await deleteCategory(id);
         setCategories(categories.filter((category) => category.id !== id));
     };
 
