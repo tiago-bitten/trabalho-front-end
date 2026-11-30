@@ -1,4 +1,4 @@
-import React from 'react';
+import { useContext } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -10,7 +10,7 @@ import { AuthProvider, AuthContext } from './contexts/AuthContext';
 import './styles/App.css';
 
 const PrivateRoute = ({ children }) => {
-    const { isAuthenticated } = React.useContext(AuthContext);
+    const { isAuthenticated } = useContext(AuthContext);
     return isAuthenticated ? children : <Navigate to="/login" />;
 };
 

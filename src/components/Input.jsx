@@ -1,4 +1,3 @@
-import React from 'react';
 import '../styles/Input.css';
 
 const Input = ({ type, name, placeholder, value, onChange }) => {
