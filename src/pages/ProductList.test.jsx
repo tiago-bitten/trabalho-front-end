@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { callsTo, mockFetch } from '../test/mockFetch';
 import ProductList from './ProductList';
 
@@ -47,5 +47,17 @@ describe('ProductList', () => {
 
         expect(screen.getByRole('button', { name: 'Adicionar' })).toBeInTheDocument();
         expect(screen.queryByDisplayValue('Furadeira')).not.toBeInTheDocument();
+    });
+
+    it('recarrega os produtos depois de salvar (B5)', async () => {
+        const fetchMock = mockFetch(API);
+        vi.spyOn(window, 'alert').mockImplementation(() => {});
+        render(<ProductList />);
+        await screen.findByText('Furadeira');
+
+        await userEvent.click(screen.getByRole('button', { name: 'Novo produto' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Adicionar' }));
+
+        await waitFor(() => expect(callsTo(fetchMock, 'GET /products')).toHaveLength(2));
     });
 });
