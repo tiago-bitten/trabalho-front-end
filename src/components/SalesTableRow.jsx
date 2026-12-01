@@ -1,6 +1,5 @@
 import { calculateUnitPrice } from '../domain/salesMetrics';
-
-const formatCurrency = (value) => `R$${Number(value || 0).toFixed(2)}`;
+import { formatCurrency } from '../domain/money';
 
 const SalesTableRow = ({ sale, getProductName, getUserName }) => {
     return (

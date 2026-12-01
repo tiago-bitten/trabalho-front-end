@@ -1,4 +1,5 @@
 import Button from './Button';
+import { formatCurrency } from '../domain/money';
 import '../styles/ProductTableRow.css';
 
 const ProductTableRow = ({ product, getCategoryName, onEdit, onDelete }) => {
@@ -6,7 +7,7 @@ const ProductTableRow = ({ product, getCategoryName, onEdit, onDelete }) => {
         <tr>
             <td>{product.name}</td>
             <td>{product.description}</td>
-            <td>R${product.price}</td>
+            <td>{formatCurrency(product.price)}</td>
             <td>{getCategoryName(product.categoryId)}</td>
             <td>{product.stock}</td>
             <td>

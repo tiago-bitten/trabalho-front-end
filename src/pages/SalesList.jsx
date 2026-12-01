@@ -11,6 +11,7 @@ import { listUsers } from '../services/userService';
 import { useReload } from '../hooks/useReload';
 import { currentMonthPeriod, isWithinPeriod } from '../domain/period';
 import { calculateSalesByCategory, calculateTotalSales } from '../domain/salesMetrics';
+import { formatCurrency } from '../domain/money';
 import '../styles/SalesList.css';
 
 const SalesList = () => {
@@ -72,7 +73,7 @@ const SalesList = () => {
             />
             <SalesTable sales={sales} products={products} users={users} />
             <div className="total-sales">
-                <h2>Total Vendido: R${totalSales.toFixed(2)}</h2>
+                <h2>Total Vendido: {formatCurrency(totalSales)}</h2>
             </div>
             <SalesCharts salesByCategory={salesByCategory} />
             <Modal show={showModal} onClose={closeSaleForm}>
