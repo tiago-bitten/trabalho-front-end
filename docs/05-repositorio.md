@@ -2,11 +2,11 @@
 
 ## Branches
 
-| Branch                          | Papel                                                                                              |
-| ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `original`                      | Código de partida (`906cb6c`, tag `v0.0.0-original`), travada em 01/12/2026                        |
-| `main`                          | Código refatorado; desde 01/12/2026 só recebe mudanças por PR com 1 aprovação e os 4 checks verdes |
-| `<integrante>/<tipo>-<assunto>` | Uma por PR                                                                                         |
+| Branch                          | Papel                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `original`                      | Código de partida (`906cb6c`, tag `v0.0.0-original`), travada em 01/12/2026                                        |
+| `main`                          | Código refatorado; desde 01/12/2026 só recebe mudanças por PR com os 4 checks verdes (aprovação não é obrigatória) |
+| `<integrante>/<tipo>-<assunto>` | Uma por PR                                                                                                         |
 
 ## Pull requests
 
