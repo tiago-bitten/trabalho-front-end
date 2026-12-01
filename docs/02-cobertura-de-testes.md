@@ -32,20 +32,20 @@
 
 ## Teste × refatoração
 
-| Teste                                                                                                                  | Entrou em           | Protege      |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------ |
-| `components/SalesForm.test.jsx`                                                                                        | #3 (caracterização) | #6, #8       |
-| `components/ProductForm.test.jsx`, `components/CategoryForm.test.jsx`                                                  | #3                  | #6, #9       |
-| `pages/SalesList.test.jsx`                                                                                             | #3                  | #6, #7, #10  |
-| `pages/ProductList.test.jsx`, `pages/CategoryList.test.jsx`                                                            | #3                  | #6, #11, #13 |
-| `pages/Login.test.jsx`, `contexts/AuthContext.test.jsx`, `services/userService.test.js`, `hooks/useFormFields.test.js` | #3                  | #1, #6       |
-| `services/apiClient.test.js`                                                                                           | #6                  | #6           |
-| `domain/period.test.js`, `domain/salesMetrics.test.js`                                                                 | #7                  | #7, #10, #12 |
-| `domain/stock.test.js`                                                                                                 | #8                  | #8           |
-| `hooks/useEntityForm.test.js`                                                                                          | #9                  | #9           |
-| `components/Button.test.jsx`, `hooks/useCrudModal.test.js`                                                             | #11                 | #11          |
-| `components/SalesTableRow.test.jsx`                                                                                    | #12                 | #12, #15     |
-| `hooks/useSalesData.test.js`, `domain/money.test.js`                                                                   | #15                 | #15          |
+| Teste                                                                                                                  | Entrou em            | Protege              |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------------- | -------------------- |
+| `components/SalesForm.test.jsx`                                                                                        | #3 (caracterização)  | #6, #8               |
+| `components/ProductForm.test.jsx`, `components/CategoryForm.test.jsx`                                                  | #3                   | #6, #9               |
+| `pages/SalesList.test.jsx`                                                                                             | #3                   | #6, #7, #10          |
+| `pages/ProductList.test.jsx`, `pages/CategoryList.test.jsx`                                                            | #3                   | #6, #11, #13         |
+| `pages/Login.test.jsx`, `contexts/AuthContext.test.jsx`, `services/userService.test.js`, `hooks/useFormFields.test.js` | #3                   | #1, #6               |
+| `services/apiClient.test.js`                                                                                           | #6                   | #6                   |
+| `domain/period.test.js`, `domain/salesMetrics.test.js`                                                                 | #7                   | #7, #10, #12         |
+| `domain/stock.test.js`                                                                                                 | #8                   | #8                   |
+| `hooks/useEntityForm.test.js`                                                                                          | #9                   | #9                   |
+| `components/Button.test.jsx`, `hooks/useCrudModal.test.js`                                                             | #11                  | #11                  |
+| `components/SalesTableRow.test.jsx`                                                                                    | #12                  | #12, `767a468`       |
+| `hooks/useSalesData.test.js`, `domain/money.test.js`                                                                   | `767a468`, `b3b49b3` | `767a468`, `b3b49b3` |
 
 Os testes de caracterização entraram antes das refatorações. Cada defeito corrigido ganhou um teste próprio: B1 em #12, B2 em #7, B3 em #8, B4 em #11 e B5 em #13.
 

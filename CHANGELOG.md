@@ -13,16 +13,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Pipeline de CI com `lint`, `commitlint`, `test` e `build` (#5).
 - `services/apiClient` e services de produtos, categorias, vendas e usuários (#6).
 - `domain/period`, `domain/salesMetrics` (#7) e `domain/stock` (#8).
-- Hooks `useEntityForm` (#9), `useCrudModal` (#11), `useReload` (#13) e `useSalesData` (#15).
-- `domain/money` com `formatCurrency` (#15).
+- Hooks `useEntityForm` (#9), `useCrudModal` (#11), `useReload` (#13) e `useSalesData` (`b3b49b3`).
+- `domain/money` com `formatCurrency` (`767a468`).
 - Componente `CategoryPieChart` (#10).
 - `docs/` e ADRs 001 e 002 (#14).
 
 ### Changed
 
 - Componentes deixam de chamar `fetch` e passam a usar os services (#6).
-- `SalesList` deriva total e gráficos com `useMemo` (#7) e carrega os dados por `useSalesData` (#15).
-- Valores em reais formatados por `formatCurrency` nas 3 telas (#15).
+- `SalesList` deriva total e gráficos com `useMemo` (#7) e carrega os dados por `useSalesData` (`b3b49b3`).
+- Valores em reais formatados por `formatCurrency` nas 3 telas (`767a468`).
 - `SalesForm` valida com cláusulas de guarda e não muta mais o produto (#8).
 - `ProductForm` e `CategoryForm` usam `useEntityForm` (#9).
 - `SalesFilters` recebe `period` e `onPeriodChange` no lugar de 4 props (#10).

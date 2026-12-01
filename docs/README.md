@@ -14,7 +14,7 @@ Grupo I — Isabelle Luiz Feltrin, Tiago Silveira de Bittencourt, Vanessa Felici
 
 ## Métricas antes × depois
 
-Medido em `original` e em `main` com o PR #15.
+Medido em `original` e em `main` com os commits `767a468` e `b3b49b3` (S10 e S05).
 
 | Métrica                             | `original` | `main`              | Comando                                                                              |
 | ----------------------------------- | ---------- | ------------------- | ------------------------------------------------------------------------------------ |
