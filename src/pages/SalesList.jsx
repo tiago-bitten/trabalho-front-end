@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import Modal from '../components/Modal';
 import SalesForm from '../components/SalesForm';
 import SalesTable from '../components/SalesTable';
@@ -9,52 +9,23 @@ import { listProducts } from '../services/productService';
 import { listSales } from '../services/saleService';
 import { listUsers } from '../services/userService';
 import { useReload } from '../hooks/useReload';
-import { currentMonthPeriod, isWithinPeriod } from '../domain/period';
+import { useSalesData } from '../hooks/useSalesData';
+import { currentMonthPeriod } from '../domain/period';
 import { calculateSalesByCategory, calculateTotalSales } from '../domain/salesMetrics';
 import { formatCurrency } from '../domain/money';
 import '../styles/SalesList.css';
 
+const SALES_DATA_API = { listSales, listProducts, listCategories, listUsers };
+
 const SalesList = () => {
-    const [sales, setSales] = useState([]);
-    const [products, setProducts] = useState([]);
-    const [categories, setCategories] = useState([]);
-    const [users, setUsers] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [period, setPeriod] = useState(currentMonthPeriod);
     const [version, reload] = useReload();
-
-    useEffect(() => {
-        fetchData();
-    }, [period, version]);
+    const { sales, products, categories, users } = useSalesData(SALES_DATA_API, period, version);
 
     const closeSaleForm = () => {
         setShowModal(false);
         reload();
-    };
-
-    const fetchData = async () => {
-        await fetchProducts();
-        await fetchCategories();
-        await fetchUsers();
-        await fetchSales();
-    };
-
-    const fetchSales = async () => {
-        const data = await listSales();
-        const filteredData = data.filter((sale) => isWithinPeriod(sale.dateSale, period));
-        setSales(filteredData);
-    };
-
-    const fetchProducts = async () => {
-        setProducts(await listProducts());
-    };
-
-    const fetchCategories = async () => {
-        setCategories(await listCategories());
-    };
-
-    const fetchUsers = async () => {
-        setUsers(await listUsers());
     };
 
     const totalSales = useMemo(() => calculateTotalSales(sales), [sales]);
