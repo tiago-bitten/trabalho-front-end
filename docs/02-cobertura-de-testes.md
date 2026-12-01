@@ -15,11 +15,11 @@
 
 | Métrica           | `original` | `main` |
 | ----------------- | ---------- | ------ |
-| Arquivos de teste | 0          | 18     |
-| Testes            | 0          | 62     |
-| Linhas            | 0%         | 79,8%  |
-| Branches          | 0%         | 94,8%  |
-| Funções           | 0%         | 92,2%  |
+| Arquivos de teste | 0          | 20     |
+| Testes            | 0          | 67     |
+| Linhas            | 0%         | 80,0%  |
+| Branches          | 0%         | 95,3%  |
+| Funções           | 0%         | 92,0%  |
 
 | Pasta         | Linhas |
 | ------------- | ------ |
@@ -27,8 +27,8 @@
 | `services/`   | 100%   |
 | `hooks/`      | 100%   |
 | `contexts/`   | 100%   |
-| `components/` | 78,7%  |
-| `pages/`      | 77,5%  |
+| `components/` | 78,8%  |
+| `pages/`      | 75,6%  |
 
 ## Teste × refatoração
 
@@ -44,7 +44,8 @@
 | `domain/stock.test.js`                                                                                                 | #8                  | #8           |
 | `hooks/useEntityForm.test.js`                                                                                          | #9                  | #9           |
 | `components/Button.test.jsx`, `hooks/useCrudModal.test.js`                                                             | #11                 | #11          |
-| `components/SalesTableRow.test.jsx`                                                                                    | #12                 | #12          |
+| `components/SalesTableRow.test.jsx`                                                                                    | #12                 | #12, #15     |
+| `hooks/useSalesData.test.js`, `domain/money.test.js`                                                                   | #15                 | #15          |
 
 Os testes de caracterização entraram antes das refatorações. Cada defeito corrigido ganhou um teste próprio: B1 em #12, B2 em #7, B3 em #8, B4 em #11 e B5 em #13.
 
@@ -64,7 +65,7 @@ Os testes de caracterização entraram antes das refatorações. Cada defeito co
 
 ## Roteiro de 1 minuto
 
-1. (15 s) Vitest + Testing Library; começamos com 0 testes e terminamos com 62.
+1. (15 s) Vitest + Testing Library; começamos com 0 testes e terminamos com 67.
 2. (20 s) Os testes de caracterização entraram antes de refatorar e travam o comportamento.
 3. (15 s) 80% das linhas e 95% dos branches; `domain`, `services` e `hooks` estão em 100%.
 4. (10 s) Cada defeito corrigido ganhou um teste que falha sem a correção.

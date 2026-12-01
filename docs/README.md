@@ -4,7 +4,7 @@ Grupo I — Isabelle Luiz Feltrin, Tiago Silveira de Bittencourt, Vanessa Felici
 
 | Arquivo                                                              | Conteúdo                                              | Bloco da apresentação      | Quem apresenta |
 | -------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------- | -------------- |
-| [01-analise-de-smells.md](01-analise-de-smells.md)                   | Smells encontrados, refatorações e o que sobrou       | Análise de smells          | Isabelle       |
+| [01-analise-de-smells.md](01-analise-de-smells.md)                   | Smells encontrados e refatorações                     | Análise de smells          | Isabelle       |
 | [02-cobertura-de-testes.md](02-cobertura-de-testes.md)               | Framework, números de cobertura e teste × refatoração | Cobertura de testes        | Isabelle       |
 | [03-ferramentas.md](03-ferramentas.md)                               | Ferramentas, versões e onde rodam                     | Ferramentas                | Vanessa        |
 | [04-arquitetura-e-dependencias.md](04-arquitetura-e-dependencias.md) | Camadas e dependências antes e depois                 | Arquitetura e dependências | Tiago          |
@@ -14,16 +14,16 @@ Grupo I — Isabelle Luiz Feltrin, Tiago Silveira de Bittencourt, Vanessa Felici
 
 ## Métricas antes × depois
 
-Medido em `original` e em `main` com o PR #13.
+Medido em `original` e em `main` com o PR #15.
 
-| Métrica                             | `original` | `main`               | Comando                                                                              |
-| ----------------------------------- | ---------- | -------------------- | ------------------------------------------------------------------------------------ |
-| Linhas JSX/JS em `src` (sem testes) | 985        | 1033                 | `cloc src --include-lang=JSX,JavaScript --not-match-f='\.test\.' --exclude-dir=test` |
-| Problemas do ESLint                 | 91         | 1 (aviso)            | `npx eslint . --ext js,jsx`                                                          |
-| Complexidade ciclomática máxima     | 5          | 4                    | ESLint `complexity`                                                                  |
-| Maior função (linhas)               | 111        | 69                   | ESLint `max-lines-per-function`                                                      |
-| Testes                              | 0          | 62 (18 arquivos)     | `npm test`                                                                           |
-| Cobertura de linhas / branches      | 0% / 0%    | 79,8% / 94,8%        | `npm run test:coverage`                                                              |
-| Arquivos com a URL da API           | 8          | 1 (`config/api.js`)  | `git grep -l "localhost:5000" -- src`                                                |
-| Smells eliminados                   | 0 / 15     | 13 / 15 (+1 parcial) | [01](01-analise-de-smells.md)                                                        |
-| Defeitos corrigidos                 | 0 / 5      | 5 / 5                | [CHANGELOG](../CHANGELOG.md)                                                         |
+| Métrica                             | `original` | `main`              | Comando                                                                              |
+| ----------------------------------- | ---------- | ------------------- | ------------------------------------------------------------------------------------ |
+| Linhas JSX/JS em `src` (sem testes) | 985        | 1038                | `cloc src --include-lang=JSX,JavaScript --not-match-f='\.test\.' --exclude-dir=test` |
+| Problemas do ESLint                 | 91         | 0                   | `npx eslint . --ext js,jsx`                                                          |
+| Complexidade ciclomática máxima     | 5          | 4                   | ESLint `complexity`                                                                  |
+| Maior função (linhas)               | 111        | 69                  | ESLint `max-lines-per-function`                                                      |
+| Testes                              | 0          | 67 (20 arquivos)    | `npm test`                                                                           |
+| Cobertura de linhas / branches      | 0% / 0%    | 80,0% / 95,3%       | `npm run test:coverage`                                                              |
+| Arquivos com a URL da API           | 8          | 1 (`config/api.js`) | `git grep -l "localhost:5000" -- src`                                                |
+| Smells eliminados                   | 0 / 15     | 15 / 15             | [01](01-analise-de-smells.md)                                                        |
+| Defeitos corrigidos                 | 0 / 5      | 5 / 5               | [CHANGELOG](../CHANGELOG.md)                                                         |

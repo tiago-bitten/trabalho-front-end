@@ -49,7 +49,7 @@ flowchart TD
 | ------------- | ----------------------- | -------------------- |
 | `domain/`     | —                       | React, services, API |
 | `services/`   | `apiClient`, `uuid`     | React, componentes   |
-| `hooks/`      | React                   | componentes, páginas |
+| `hooks/`      | React, domain           | componentes, páginas |
 | `components/` | hooks, services, domain | páginas              |
 | `pages/`      | todas as anteriores     | —                    |
 
@@ -61,10 +61,12 @@ Sem dependências circulares (`npx madge --circular --extensions js,jsx src`).
 | ------------------------ | ----------------- | ---------------------------- |
 | `services/apiClient.js`  | 4                 | 1                            |
 | `components/Button.jsx`  | 12                | 0                            |
-| `domain/period.js`       | 1                 | 0                            |
+| `domain/period.js`       | 2                 | 0                            |
+| `domain/money.js`        | 3                 | 0                            |
 | `domain/salesMetrics.js` | 2                 | 0                            |
 | `hooks/useEntityForm.js` | 2                 | 1                            |
-| `pages/SalesList.jsx`    | 1                 | 12                           |
+| `pages/SalesList.jsx`    | 1                 | 15                           |
+| `hooks/useSalesData.js`  | 1                 | 1                            |
 
 ## Evidências
 

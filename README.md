@@ -45,8 +45,8 @@ Login de teste: `tiago@gmail.com` / `123` (em `db.json`).
 src/
 ├── pages/       telas (rotas)
 ├── components/  componentes visuais
-├── hooks/       estado reutilizável (formulários, modais, recarga)
-├── domain/      regras puras (período, métricas, estoque)
+├── hooks/       estado reutilizável (formulários, modais, recarga, dados de vendas)
+├── domain/      regras puras (período, métricas, estoque, dinheiro)
 ├── services/    acesso à API (apiClient + um service por recurso)
 ├── contexts/    sessão do usuário
 └── config/      URL da API
