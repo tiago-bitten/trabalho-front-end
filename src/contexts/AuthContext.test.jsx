@@ -39,6 +39,25 @@ describe('AuthContext', () => {
         expect(screen.getByText('logado:u9')).toBeInTheDocument();
     });
 
+    it('já no primeiro render está logado quando há sessão (F5 não manda para o login)', () => {
+        sessionStorage.setItem('authenticated', 'true');
+        sessionStorage.setItem('userId', 'u9');
+        const firstRender = [];
+        const FirstRenderProbe = () => {
+            const { isAuthenticated } = useContext(AuthContext);
+            firstRender.push(isAuthenticated);
+            return null;
+        };
+
+        render(
+            <AuthProvider>
+                <FirstRenderProbe />
+            </AuthProvider>,
+        );
+
+        expect(firstRender[0]).toBe(true);
+    });
+
     it('login grava a sessão e logout limpa', async () => {
         renderWithProvider();
 

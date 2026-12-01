@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from 'react';
+import { createContext, useState } from 'react';
 
 export const AuthContext = createContext();
 
@@ -23,18 +23,14 @@ const loadSession = () => ({
 });
 
 export const AuthProvider = ({ children }) => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [userId, setUserId] = useState(null);
+    // Lê a sessão já no primeiro render: assim a rota protegida não manda para o login ao recarregar a página.
+    const [isAuthenticated, setIsAuthenticated] = useState(() => loadSession().isAuthenticated);
+    const [userId, setUserId] = useState(() => loadSession().userId);
 
     const updateAuthState = (authenticated, id) => {
         setIsAuthenticated(authenticated);
         setUserId(id);
     };
-
-    useEffect(() => {
-        const session = loadSession();
-        updateAuthState(session.isAuthenticated, session.userId);
-    }, []);
 
     const login = (id) => {
         saveSession(id);

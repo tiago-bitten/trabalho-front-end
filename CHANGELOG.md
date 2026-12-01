@@ -36,6 +36,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - "Novo produto" abria o último produto editado — B4 (#11).
 - Coluna "Valor unitário" mostrava o total da venda — B1 (#12).
 - Listas não atualizavam depois de salvar no modal — B5 (#13).
+- Recarregar a página (F5) numa tela logada voltava para o login: a sessão agora é lida no primeiro render.
 
 ### Removed
 

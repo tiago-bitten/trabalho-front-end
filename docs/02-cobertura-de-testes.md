@@ -16,8 +16,8 @@
 | Métrica           | `original` | `main` |
 | ----------------- | ---------- | ------ |
 | Arquivos de teste | 0          | 20     |
-| Testes            | 0          | 67     |
-| Linhas            | 0%         | 80,0%  |
+| Testes            | 0          | 68     |
+| Linhas            | 0%         | 80,1%  |
 | Branches          | 0%         | 95,3%  |
 | Funções           | 0%         | 92,0%  |
 
@@ -65,7 +65,7 @@ Os testes de caracterização entraram antes das refatorações. Cada defeito co
 
 ## Roteiro de 1 minuto
 
-1. (15 s) Vitest + Testing Library; começamos com 0 testes e terminamos com 67.
+1. (15 s) Vitest + Testing Library; começamos com 0 testes e terminamos com 68.
 2. (20 s) Os testes de caracterização entraram antes de refatorar e travam o comportamento.
 3. (15 s) 80% das linhas e 95% dos branches; `domain`, `services` e `hooks` estão em 100%.
 4. (10 s) Cada defeito corrigido ganhou um teste que falha sem a correção.
